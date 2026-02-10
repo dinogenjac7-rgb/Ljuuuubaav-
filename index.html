@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Valentin 💖</title>
+
+  <style>
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(180deg,#ffdee9,#fff);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      overflow:hidden;
+    }
+
+    /* floating hearts */
+    .heart{
+      position:fixed;
+      color:#ff2d55;
+      font-size:20px;
+      animation: float 6s linear infinite;
+      opacity:.6;
+    }
+    @keyframes float{
+      from{ transform:translateY(100vh); }
+      to{ transform:translateY(-10vh); }
+    }
+
+    .card{
+      background:white;
+      padding:22px;
+      border-radius:20px;
+      max-width:520px;
+      width:92%;
+      text-align:center;
+      box-shadow:0 15px 35px rgba(0,0,0,.15);
+      position:relative;
+      z-index:2;
+    }
+
+    h1{ margin-top:0; }
+    .btns{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top:15px;
+    }
+
+    button{
+      border:none;
+      padding:12px 18px;
+      border-radius:14px;
+      font-size:16px;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    #yesBtn{ background:#ff2d55; color:white; }
+    #noBtn{ background:#222; color:white; position:relative; }
+
+    .result{
+      margin-top:18px;
+      padding:16px;
+      border-radius:16px;
+      background:#fff0f5;
+      display:none;
+      white-space:pre-wrap;
+      font-size:15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- hearts -->
+  <script>
+    for(let i=0;i<25;i++){
+      const h=document.createElement("div");
+      h.className="heart";
+      h.innerHTML="❤️";
+      h.style.left=Math.random()*100+"vw";
+      h.style.animationDuration=4+Math.random()*6+"s";
+      document.body.appendChild(h);
+    }
+  </script>
+
+  <div class="card" id="card">
+    <h1>Bebbooo… 💖</h1>
+    <p>
+      Ovo pitanje je više **reda radi** 😄  
+      jer mi smo **VEĆ zajedno** 💍
+    </p>
+
+    <p><b>Hoćeš li biti moj Valentin za 14.02.? 💘</b></p>
+
+    <div class="btns">
+      <button id="yesBtn">DAAAAA 😍💍</button>
+      <button id="noBtn">NE 😅</button>
+    </div>
+
+    <div class="result" id="result"></div>
+  </div>
+
+<script>
+  const noBtn=document.getElementById("noBtn");
+  const yesBtn=document.getElementById("yesBtn");
+  const result=document.getElementById("result");
+  const card=document.getElementById("card");
+
+  function moveNo(){
+    const r=card.getBoundingClientRect();
+    noBtn.style.position="absolute";
+    noBtn.style.left=Math.random()*(r.width-100)+"px";
+    noBtn.style.top=Math.random()*(r.height-60)+"px";
+    const t=["NE 😂","Ma nema šanse 😜","Probaj opet 😆","Ozbiljno? 😅"];
+    noBtn.textContent=t[Math.floor(Math.random()*t.length)];
+  }
+
+  noBtn.addEventListener("mouseenter",moveNo);
+  noBtn.addEventListener("click",moveNo);
+
+  yesBtn.addEventListener("click",()=>{
+    result.style.display="block";
+    result.textContent=
+`MOOOJ SAAAN SIIII TIII, BOŽIJII ALLAHAAAMII.
+ODUVJJEEEEK SAAM BIOOO LUUUD ZAA TOBOOM.
+OTKAD SAM MALL BIOOO, TOOOLIKOO SAAM SE ZAALJUBIOO
+DAA NISAAM ZNAAOOO ŠTAA JEE TOO.
+
+AA SAAAD, BEBBOO…
+OVO JE NESŠTAAA NAAJAAČEE ŠTOOO POOSSTOJIII.
+
+SVIII KAAŽUUU DA JE DIJAAMAANT NAAJAAČIII,
+AAALLIII TOOO JEE GREEEŠKAAA.
+NAAŠAA LJUUBAAAV JE NAAJAAČAAA
+MAATERIJAAAL NAA SSVIJEEETUUU.
+
+DUUŠOOO,
+VOOOOOOOOLLLIIIMMM TEEEE BEBBBOOOO 💍💖❤️`;
+
+    yesBtn.disabled=true;
+    noBtn.disabled=true;
+  });
+</script>
+
+</body>
+</html>
